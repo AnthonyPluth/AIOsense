@@ -1,13 +1,20 @@
+substitutions:
+  # true: occupancy only turns on from PIR; mmWave just keeps it on
+  # false: either PIR or mmWave can turn occupancy on
+  occupancy_require_pir: "false"
+
 binary_sensor:
   - platform: template
     name: "Occupancy"
     id: occupancy
     device_class: occupancy
     lambda: |-
-      if (id(motion_pir).state) {
+      const bool pir = id(motion_pir).state;
+      const bool mmwave = id(motion_mmwave).state;
+      if (pir || (!${occupancy_require_pir} && mmwave)) {
         return true;
       }
-      else if (id(motion_pir).state == 0 and id(motion_mmwave).state == 0) {
+      else if (!pir && !mmwave) {
         return false;
       }
       else {
