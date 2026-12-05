@@ -20,7 +20,7 @@ substitutions:
   # https://aiosense.readthedocs.io/en/latest/debugging/#ld2410c-does-not-work
 
   # pir_delayed_off: 1s
-  # pir_delayed_on: 0s
+  # pir_delayed_on: 0s  # set to 1s on devices with a finicky PIR (requires 1s of continuous motion)
 
   # led_strobe_on: 50ms   # controls the strobe effect if rgb_led or led is enabled
   # led_strobe_off: 100ms
