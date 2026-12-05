@@ -1,7 +1,7 @@
 substitutions:
   # true: occupancy only turns on from PIR; mmWave just keeps it on
   # false: either PIR or mmWave can turn occupancy on
-  occupancy_require_pir: "true"
+  occupancy_require_pir: "false"
 
 binary_sensor:
   - platform: template

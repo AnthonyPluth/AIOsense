@@ -21,7 +21,7 @@ substitutions:
 
   # pir_delayed_off: 1s
   # pir_delayed_on: 0s  # set to 1s on devices with a finicky PIR (requires 1s of continuous motion)
-  # occupancy_require_pir: "true"  # "false" lets mmWave alone turn occupancy on
+  # occupancy_require_pir: "false"  # "true" means only PIR can turn occupancy on
 
   # led_strobe_on: 50ms   # controls the strobe effect if rgb_led or led is enabled
   # led_strobe_off: 100ms
