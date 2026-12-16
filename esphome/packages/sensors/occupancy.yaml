@@ -1,7 +1,9 @@
 substitutions:
-  # true: occupancy only turns on from PIR; mmWave just keeps it on
+  # true (default): only PIR can turn occupancy on; once it is on, PIR or
+  #   mmWave (moving or still target) keeps it on. Stops the mmWave from
+  #   switching occupancy on through walls from movement in another room.
   # false: either PIR or mmWave can turn occupancy on
-  occupancy_require_pir: "false"
+  occupancy_require_pir: "true"
 
 binary_sensor:
   - platform: template
@@ -11,6 +13,7 @@ binary_sensor:
     lambda: |-
       const bool pir = id(motion_pir).state;
       const bool mmwave = id(motion_mmwave).state;
+      // turn on: PIR always; mmWave only when occupancy_require_pir is false
       if (pir || (!${occupancy_require_pir} && mmwave)) {
         return true;
       }
@@ -18,5 +21,6 @@ binary_sensor:
         return false;
       }
       else {
+        // only mmWave sees someone: keep the current state (holds on, never turns on)
         return id(occupancy).state;
       }
