@@ -38,3 +38,6 @@ sensor:
     name: "Wifi Signal"
     device_class: signal_strength
     entity_category: diagnostic
+  - platform: internal_temperature
+    name: "CPU Temperature"
+    entity_category: diagnostic

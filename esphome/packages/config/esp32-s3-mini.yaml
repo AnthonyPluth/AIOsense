@@ -22,11 +22,6 @@ i2c:
   scl: GPIO36
   frequency: 400kHz
 
-sensor:
-  - platform: internal_temperature
-    name: "CPU Temperature"
-    entity_category: diagnostic
-
 psram:
   mode: quad
   speed: 80MHz
