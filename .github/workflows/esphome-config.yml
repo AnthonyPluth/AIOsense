@@ -11,6 +11,8 @@ on:
     paths:
       - 'esphome/**'
       - '.github/workflows/esphome-config.yml'
+  schedule:
+    - cron: '23 6 * * 1'  # Mondays 06:23 UTC: catch breakage from new ESPHome releases
   workflow_dispatch:
 
 jobs:
@@ -42,6 +44,8 @@ jobs:
           python-version: "3.13"
       - name: Install ESPHome
         run: pip install esphome
+      - name: Show ESPHome version
+        run: esphome version
       - name: Validate ${{ matrix.config }}
         working-directory: esphome/tests
         run: esphome config ${{ matrix.config }}.yaml
