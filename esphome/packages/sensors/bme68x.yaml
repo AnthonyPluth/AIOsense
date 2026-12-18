@@ -4,6 +4,7 @@ substitutions:
   humidity_offset: "0"
   pressure_offset: "0"
   temperature_offset: "-6"
+  bme68x_gas_baseline: "100000.0"  # gas resistance in clean air, in ohms
 
 sensor:
   - platform: bme680
@@ -40,18 +41,11 @@ sensor:
     name: "IAQ"
     id: iaq
     icon: "mdi:air-filter"
-    device_class: aqi
     state_class: measurement
     unit_of_measurement: "IAQ"
-    # lambda: |-
-    #   const float humidity_baseline = 40.0;
-    #   const float gas_baseline = 10000.0;
-    #   float gas_score = (id(gas_resistance).state / gas_baseline) * 100.0;
-    #   float humidity_score = (100.0 - abs(humidity_baseline - id(humidity).state));
-    #   return (gas_score + humidity_score) / 2.0;
     lambda: |-
       // Baseline gas resistance in ohms under known clean conditions.
-      const float gas_baseline = 100000.0;
+      const float gas_baseline = ${bme68x_gas_baseline};
 
       // Gas reading from the BME680 sensor.
       float gas = id(gas_resistance).state;
@@ -98,7 +92,7 @@ sensor:
     unit_of_measurement: "ppm"
     state_class: measurement
     lambda: |-
-      const float gas_baseline = 100000.0;
+      const float gas_baseline = ${bme68x_gas_baseline};
       const float hum_baseline = 40.0;       // Ideal humidity baseline
       const float hum_weight   = 0.25;       // Weight factor for humidity correction
 
@@ -122,11 +116,11 @@ sensor:
       return co2;
   - platform: template
     name: "Breath VOC Equivalent"
-    device_class: volatile_organic_compounds
+    device_class: volatile_organic_compounds_parts
     unit_of_measurement: "ppm"
     state_class: measurement
     lambda: |-
-      const float gas_baseline = 100000.0;
+      const float gas_baseline = ${bme68x_gas_baseline};
 
       // Minimum VOC reading at baseline conditions (just a guess; may be set to near-zero).
       const float min_voc_ppm = 0.05;
@@ -206,27 +200,25 @@ text_sensor:
     name: "IAQ Classification"
     icon: "mdi:checkbox-marked-circle-outline"
     lambda: |-
-      if ( int(id(iaq).state) <= 50) {
+      const int value = int(id(iaq).state);
+      if (value <= 50) {
         return {"Excellent"};
       }
-      else if (int(id(iaq).state) >= 51 && int(id(iaq).state) <= 100) {
+      else if (value <= 100) {
         return {"Good"};
       }
-      else if (int(id(iaq).state) >= 101 && int(id(iaq).state) <= 150) {
+      else if (value <= 150) {
         return {"Lightly polluted"};
       }
-      else if (int(id(iaq).state) >= 151 && int(id(iaq).state) <= 200) {
+      else if (value <= 200) {
         return {"Moderately polluted"};
       }
-      else if (int(id(iaq).state) >= 201 && int(id(iaq).state) <= 250) {
+      else if (value <= 250) {
         return {"Heavily polluted"};
       }
-      else if (int(id(iaq).state) >= 251 && int(id(iaq).state) <= 350) {
+      else if (value <= 350) {
         return {"Severely polluted"};
       }
-      else if (int(id(iaq).state) >= 351) {
-        return {"Extremely polluted"};
-      }
       else {
-        return {"error"};
+        return {"Extremely polluted"};
       }
