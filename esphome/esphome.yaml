@@ -11,10 +11,9 @@ substitutions:
   # time_format: "%I:%M %p"  # display only, "%H:%M" for 24h
 
   # illuminance_offset: "0"
-  # co2_offset: "0"  # bsec only
   # humidity_offset: "0"
   # pressure_offset: "0"
-  temperature_offset: "-6"
+  temperature_offset: "-6"  # added to the reading: "-6" lowers it by 6 °C
 
   # LD2410(c) does not work? Please notice:
   # https://aiosense.readthedocs.io/en/latest/debugging/#ld2410c-does-not-work
@@ -23,18 +22,19 @@ substitutions:
   # pir_delayed_on: 0s  # set to 1s on devices with a finicky PIR (requires 1s of continuous motion)
   # occupancy_require_pir: "true"  # PIR turns occupancy on, mmWave only holds it; "false" lets mmWave alone turn it on
 
-  # led_strobe_on: 50ms   # controls the strobe effect if rgb_led or led is enabled
+  # led_strobe_on: 50ms   # strobe effect timing for led / status_led
   # led_strobe_off: 100ms
 
 packages:
   remote_package:
-    url: https://github.com/schluggi/AIOsense
-    ref: esphome-v3.0.1
+    url: https://github.com/AnthonyPluth/AIOsense
+    ref: main
     refresh: 1d
     files:
       - esphome/packages/config/base.yaml
 
       # ----- board -----
+      # - esphome/packages/config/esp32-c3-mini.yaml
       # - esphome/packages/config/esp32-s2-mini.yaml
       - esphome/packages/config/esp32-s3-mini.yaml
 
@@ -42,13 +42,14 @@ packages:
       - esphome/packages/sensors/bh1750.yaml
       # - esphome/packages/sensors/bme280.yaml  # enable for bme280
       - esphome/packages/sensors/bme68x.yaml  # enable for bme680
+      # - esphome/packages/sensors/bme68x_bsec2.yaml  # bme680 with Bosch BSEC2, use instead of bme68x.yaml
       # - esphome/packages/sensors/buzzer.yaml  # PCB >= v2.1.0
       - esphome/packages/sensors/display.yaml
       # - esphome/packages/sensors/debug.yaml  # heap, loop time, reset reason
       - esphome/packages/sensors/occupancy.yaml  # only if pir & mmWave are activated
       - esphome/packages/sensors/pir.yaml
 
-      # ----- voice assistant (use rgb_led for esp32-c3 & esp32-s3 only-----
+      # ----- voice assistant (use rgb_led for esp32-c3 & esp32-s3 only) -----
       - esphome/packages/sensors/voice_assistant-rgb_led.yaml
       # - esphome/packages/sensors/voice_assistant-led.yaml
 
@@ -59,6 +60,7 @@ packages:
 
       # ----- mmWave radar sensor -----
       - esphome/packages/sensors/ld2410.yaml
+      # - esphome/packages/sensors/ld2450.yaml
       # - esphome/packages/sensors/sen0395.yaml
 
 
@@ -74,6 +76,9 @@ ota:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-  use_address: 192.168.1.111
+  # manual_ip:
+  #   static_ip: 192.168.1.111
+  #   subnet: 255.255.255.0
+  #   gateway: 192.168.1.1
 
 # bluetooth_proxy:
