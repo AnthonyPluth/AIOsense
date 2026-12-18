@@ -1,7 +1,4 @@
 # https://esphome.io/components/light/esp32_rmt_led_strip.html
-substitutions:
-  led_strobe_on: 50ms
-  led_strobe_off: 100ms
 
 light:
   - platform: esp32_rmt_led_strip
