@@ -6,11 +6,13 @@ on:
     paths:
       - '**.yaml'
       - '**.yml'
+      - '.yamllint'
   pull_request:
     branches: ["main"]
     paths:
       - '**.yaml'
       - '**.yml'
+      - '.yamllint'
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -24,15 +26,4 @@ jobs:
       - name: yaml-lint
         uses: ibiqlik/action-yamllint@v3
         with:
-          config_data: |
-            extends: default
-            rules:
-              comments:
-                level: error
-              comments-indentation:
-                level: error
-              document-end: disable
-              document-start: disable
-              line-length: disable
-              truthy:
-                allowed-values: ['true', 'false', 'on']
+          config_file: .yamllint
