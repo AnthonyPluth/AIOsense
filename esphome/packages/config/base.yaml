@@ -17,11 +17,6 @@ logger:
 i2c:
   scan: true
 
-wifi:
-  # Fallback hotspot (captive portal) in case wifi connection fails
-  ap:
-    ssid: "${name}"
-
 button:
   - platform: restart
     name: "Restart"
