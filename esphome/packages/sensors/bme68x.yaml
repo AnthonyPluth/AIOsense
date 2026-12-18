@@ -41,7 +41,6 @@ sensor:
     name: "IAQ"
     id: iaq
     icon: "mdi:air-filter"
-    device_class: aqi
     state_class: measurement
     unit_of_measurement: "IAQ"
     lambda: |-
@@ -117,7 +116,7 @@ sensor:
       return co2;
   - platform: template
     name: "Breath VOC Equivalent"
-    device_class: volatile_organic_compounds
+    device_class: volatile_organic_compounds_parts
     unit_of_measurement: "ppm"
     state_class: measurement
     lambda: |-
