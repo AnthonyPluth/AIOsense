@@ -12,14 +12,14 @@ binary_sensor:
     device_class: running
 
 api:
-  services:
-    - service: stop_rtttl
+  actions:
+    - action: stop_rtttl
       then:
         - rtttl.stop
         - binary_sensor.template.publish:
             id: rtttl_playing
             state: false
-    - service: play_rtttl
+    - action: play_rtttl
       variables:
         song_str: string
       then:
