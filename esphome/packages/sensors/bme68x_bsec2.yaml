@@ -6,6 +6,8 @@ substitutions:
   bme_address: "0x77"
   bme_model: bme680
   bme_sample_rate: LP  # LP (3s) or ULP (300s)
+  # Added to the measured temperature (same convention as bme280.yaml and
+  # bme68x.yaml): "-6" lowers the reading by 6 °C.
   temperature_offset: "-6"
 
 bme68x_bsec2_i2c:
@@ -14,7 +16,9 @@ bme68x_bsec2_i2c:
   operating_age: 28d
   sample_rate: "${bme_sample_rate}"
   supply_voltage: 3.3V
-  temperature_offset: "${temperature_offset}"
+  # BSEC subtracts its temperature_offset from the reading, so flip the sign
+  # to keep the substitution's "added to the reading" meaning.
+  temperature_offset: "${ 0 - (temperature_offset | float) }"
   state_save_interval: 6h
 
 sensor:
