@@ -11,20 +11,31 @@ on:
     paths:
       - 'esphome/**'
       - '.github/workflows/esphome-config.yml'
+  schedule:
+    - cron: '23 6 * * 1'  # Mondays 06:23 UTC: catch breakage from new ESPHome releases
   workflow_dispatch:
 
 jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      configs: ${{ steps.list.outputs.configs }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: List test configs
+        id: list
+        working-directory: esphome/tests
+        run: |
+          configs=$(ls *.yaml | grep -v '^secrets\.yaml$' | sed 's/\.yaml$//' | jq -R . | jq -sc .)
+          echo "configs=${configs}" >> "$GITHUB_OUTPUT"
+
   validate:
+    needs: discover
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        config:
-          - c3-bme280
-          - c3-bsec2
-          - s2-bme680
-          - s3-full
-          - s3-voice
+        config: ${{ fromJson(needs.discover.outputs.configs) }}
 
     steps:
       - uses: actions/checkout@v7
@@ -33,6 +44,8 @@ jobs:
           python-version: "3.13"
       - name: Install ESPHome
         run: pip install esphome
+      - name: Show ESPHome version
+        run: esphome version
       - name: Validate ${{ matrix.config }}
         working-directory: esphome/tests
         run: esphome config ${{ matrix.config }}.yaml

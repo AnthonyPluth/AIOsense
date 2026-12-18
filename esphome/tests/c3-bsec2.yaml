@@ -8,8 +8,10 @@ packages:
   board: !include ../packages/config/esp32-c3-mini.yaml
   bme68x_bsec2: !include ../packages/sensors/bme68x_bsec2.yaml
   bh1750: !include ../packages/sensors/bh1750.yaml
+  pir: !include ../packages/sensors/pir.yaml
   rgb_led: !include ../packages/sensors/rgb_led.yaml
   ld2450: !include ../packages/sensors/ld2450.yaml
+  occupancy: !include ../packages/sensors/occupancy.yaml
 
 api:
 ota:
