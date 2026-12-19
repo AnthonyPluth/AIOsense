@@ -7,7 +7,7 @@ packages:
   base: !include ../packages/config/base.yaml
   board: !include ../packages/config/esp32-s3-mini.yaml
   bh1750: !include ../packages/sensors/bh1750.yaml
-  bme68x: !include ../packages/sensors/bme68x.yaml
+  bme68x_bsec2: !include ../packages/sensors/bme68x_bsec2.yaml
   display: !include ../packages/sensors/display.yaml
   pir: !include ../packages/sensors/pir.yaml
   rgb_led: !include ../packages/sensors/rgb_led.yaml
