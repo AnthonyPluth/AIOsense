@@ -34,14 +34,13 @@ packages:
 
       # ----- board -----
       # - esphome/packages/config/esp32-c3-mini.yaml
-      # - esphome/packages/config/esp32-s2-mini.yaml
       - esphome/packages/config/esp32-s3-mini.yaml
 
       # ----- modules -----
       - esphome/packages/sensors/bh1750.yaml
       # - esphome/packages/sensors/bme280.yaml  # enable for bme280
       - esphome/packages/sensors/bme68x_bsec2.yaml  # bme680 with Bosch BSEC2 (calibrated IAQ/CO2/VOC)
-      # - esphome/packages/sensors/bme68x.yaml  # bme680 fallback for Arduino boards (esp32-s2-mini)
+      # - esphome/packages/sensors/bme68x.yaml  # bme680 without BSEC2 (heuristic IAQ)
       # - esphome/packages/sensors/buzzer.yaml  # PCB >= v2.1.0
       - esphome/packages/sensors/display.yaml
       # - esphome/packages/sensors/debug.yaml  # heap, loop time, reset reason

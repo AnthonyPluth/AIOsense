@@ -45,10 +45,6 @@ substitutions:
   uart_rx_pin: GPIO1
   uart_tx_pin: GPIO3
 
-  # ESP32-S2 mini
-  uart_rx_pin: GPIO39
-  uart_tx_pin: GPIO37
-
   # ESP2866-D1 mini
   uart_rx_pin: GPIO1
   uart_tx_pin: GPIO3

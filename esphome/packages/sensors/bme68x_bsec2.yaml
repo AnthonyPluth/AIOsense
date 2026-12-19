@@ -9,6 +9,8 @@ substitutions:
   # Added to the measured temperature (same convention as bme280.yaml and
   # bme68x.yaml): "-6" lowers the reading by 6 °C.
   temperature_offset: "-6"
+  humidity_offset: "0"
+  pressure_offset: "0"
 
 bme68x_bsec2_i2c:
   address: "${bme_address}"
@@ -28,9 +30,13 @@ sensor:
       id: temperature
     pressure:
       name: "Pressure"
+      filters:
+        - offset: ${pressure_offset}
     humidity:
       name: "Humidity"
       id: humidity
+      filters:
+        - offset: ${humidity_offset}
     iaq:
       name: "IAQ"
       id: iaq
