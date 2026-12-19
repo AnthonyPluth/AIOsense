@@ -5,7 +5,6 @@ substitutions:
   # bh1750_update_interval: 5s
 
   # bme_address: "0x77"  # for some modules you have to change it to 0x76
-  # bme_update_interval: 30s
 
   # temperature_unit: "F"  # display only: F or C
   # time_format: "%I:%M %p"  # display only, "%H:%M" for 24h
@@ -35,14 +34,12 @@ packages:
 
       # ----- board -----
       # - esphome/packages/config/esp32-c3-mini.yaml
-      # - esphome/packages/config/esp32-s2-mini.yaml
       - esphome/packages/config/esp32-s3-mini.yaml
 
       # ----- modules -----
       - esphome/packages/sensors/bh1750.yaml
       # - esphome/packages/sensors/bme280.yaml  # enable for bme280
-      - esphome/packages/sensors/bme68x.yaml  # enable for bme680
-      # - esphome/packages/sensors/bme68x_bsec2.yaml  # bme680 with Bosch BSEC2, use instead of bme68x.yaml
+      - esphome/packages/sensors/bme68x_bsec2.yaml  # bme680 with Bosch BSEC2 (calibrated IAQ/CO2/VOC)
       # - esphome/packages/sensors/buzzer.yaml  # PCB >= v2.1.0
       - esphome/packages/sensors/display.yaml
       # - esphome/packages/sensors/debug.yaml  # heap, loop time, reset reason
