@@ -30,7 +30,7 @@ sensor.bme280_i2c | Temperature | device_class=temperature | unit=°C | state_cl
 sensor.debug | Heap Free | unit=B | state_class=measurement | category=diagnostic | disabled=false
 sensor.debug | Loop Time | unit=ms | state_class=measurement | category=diagnostic | disabled=false
 sensor.internal_temperature | CPU Temperature | device_class=temperature | unit=°C | state_class=measurement | category=diagnostic | disabled=false
-sensor.ld2410 | light | category=diagnostic | disabled=false
+sensor.ld2410 | light | category=diagnostic | disabled=true
 sensor.ld2410 | mmWave Detection Distance | device_class=distance | unit=cm | disabled=false
 sensor.ld2410 | mmWave Move Energy | unit=% | state_class=measurement | disabled=false
 sensor.ld2410 | mmWave Moving Distance | device_class=distance | unit=cm | disabled=false
