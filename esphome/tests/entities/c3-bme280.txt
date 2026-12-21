@@ -1,0 +1,45 @@
+binary_sensor.gpio | PIR | device_class=motion | disabled=false
+binary_sensor.ld2410 | mmWave Moving Target | device_class=motion | disabled=false
+binary_sensor.ld2410 | mmWave Still Target | device_class=occupancy | disabled=false
+binary_sensor.ld2410 | mmWave out pin presence status | device_class=presence | category=diagnostic | disabled=true
+binary_sensor.ld2410 | mmWave | device_class=occupancy | disabled=false
+binary_sensor.status | Status | device_class=connectivity | category=diagnostic | disabled=false
+binary_sensor.template | Occupancy | device_class=occupancy | disabled=false
+binary_sensor.template | RTTTL Playing | device_class=running | disabled=false
+button.ld2410 | mmWave Factory Reset | device_class=restart | category=config | disabled=true
+button.ld2410 | mmWave Force Refresh | category=config | disabled=false
+button.ld2410 | mmWave Restart | device_class=restart | category=config | disabled=false
+button.restart | Restart | device_class=restart | category=diagnostic | disabled=false
+light.esp32_rmt_led_strip | LED | disabled=false
+number.ld2410 | mmWave Light Threshold | category=config | disabled=false
+number.ld2410 | mmWave Max Move Distance Gate | category=config | disabled=false
+number.ld2410 | mmWave Max Still Distance Gate | category=config | disabled=false
+number.ld2410 | mmWave Timeout | unit=s | category=config | disabled=false
+number.template | Humidity Offset | unit=% | category=config | disabled=false
+number.template | Illuminance Offset | unit=lx | category=config | disabled=false
+number.template | Pressure Offset | unit=hPa | category=config | disabled=false
+number.template | Temperature Offset | unit=°C | category=config | disabled=false
+select.ld2410 | mmWave Baud Rate | category=config | disabled=true
+select.ld2410 | mmWave Distance Resolution | category=config | disabled=false
+select.ld2410 | mmWave Light Function | category=config | disabled=true
+select.ld2410 | mmWave Out Pin Level | category=config | disabled=true
+sensor.bh1750 | Illuminance | device_class=illuminance | unit=lx | state_class=measurement | disabled=false
+sensor.bme280_i2c | Humidity | device_class=humidity | unit=% | state_class=measurement | disabled=false
+sensor.bme280_i2c | Pressure | device_class=pressure | unit=hPa | state_class=measurement | disabled=false
+sensor.bme280_i2c | Temperature | device_class=temperature | unit=°C | state_class=measurement | disabled=false
+sensor.debug | Heap Free | unit=B | state_class=measurement | category=diagnostic | disabled=false
+sensor.debug | Loop Time | unit=ms | state_class=measurement | category=diagnostic | disabled=false
+sensor.internal_temperature | CPU Temperature | device_class=temperature | unit=°C | state_class=measurement | category=diagnostic | disabled=false
+sensor.ld2410 | light | category=diagnostic | disabled=true
+sensor.ld2410 | mmWave Detection Distance | device_class=distance | unit=cm | disabled=false
+sensor.ld2410 | mmWave Move Energy | unit=% | state_class=measurement | disabled=false
+sensor.ld2410 | mmWave Moving Distance | device_class=distance | unit=cm | disabled=false
+sensor.ld2410 | mmWave Still Distance | device_class=distance | unit=cm | disabled=false
+sensor.ld2410 | mmWave Still Energy | unit=% | state_class=measurement | disabled=false
+sensor.wifi_signal | Wifi Signal | device_class=signal_strength | unit=dBm | state_class=measurement | category=diagnostic | disabled=false
+switch.ld2410 | mmWave Bluetooth | device_class=switch | category=config | disabled=true
+switch.ld2410 | mmWave Engineering Mode | device_class=switch | category=config | disabled=true
+text_sensor.debug | Device Info | category=diagnostic | disabled=false
+text_sensor.debug | Reset Reason | category=diagnostic | disabled=false
+text_sensor.ld2410 | mmWave Firmware Version | category=diagnostic | disabled=false
+text_sensor.ld2410 | mmWave Mac Address | category=diagnostic | disabled=true

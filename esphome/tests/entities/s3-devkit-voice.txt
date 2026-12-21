@@ -1,0 +1,8 @@
+binary_sensor.status | Status | device_class=connectivity | category=diagnostic | disabled=false
+button.restart | Restart | device_class=restart | category=diagnostic | disabled=false
+light.esp32_rmt_led_strip | LED | disabled=false
+number.template | Illuminance Offset | unit=lx | category=config | disabled=false
+sensor.bh1750 | Illuminance | device_class=illuminance | unit=lx | state_class=measurement | disabled=false
+sensor.internal_temperature | CPU Temperature | device_class=temperature | unit=°C | state_class=measurement | category=diagnostic | disabled=false
+sensor.wifi_signal | Wifi Signal | device_class=signal_strength | unit=dBm | state_class=measurement | category=diagnostic | disabled=false
+switch.template | VA Listen Light | category=config | disabled=false
