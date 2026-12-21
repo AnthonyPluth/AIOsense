@@ -1,7 +1,11 @@
 substitutions:
-  # No i2s_* pins: the old ones (GPIO47/46/15) overlapped I2C on GPIO46/15.
-  # Set real pins before adding a voice_assistant package.
   buzzer_pin: GPIO13
+  # INMP441 mic on the PCB's SPI header pads (see docs/sensors.md): SCK -> BCLK,
+  # CS -> WS, and data on the buzzer pad (MISO), so mic and buzzer are either/or.
+  # Same pad mapping as the Lolin S3 mini (pir GPIO11 = MOSI, buzzer GPIO13 = MISO).
+  i2s_bclk_pin: GPIO12  # SCK
+  i2s_din_pin: "${buzzer_pin}"  # SD
+  i2s_lrclk_pin: GPIO10  # WS
   pir_pin: GPIO11
   rgb_led_pin: GPIO38
   rgb_led_type: RGB
