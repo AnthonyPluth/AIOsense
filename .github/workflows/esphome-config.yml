@@ -91,7 +91,7 @@ jobs:
       - name: Show ESPHome version
         run: esphome version
       - name: Cache PlatformIO and build files
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.platformio
