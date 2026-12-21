@@ -1,8 +1,7 @@
 substitutions:
+  # No i2s_* pins: the old ones (GPIO47/46/15) overlapped I2C on GPIO46/15.
+  # Set real pins before adding a voice_assistant package.
   buzzer_pin: GPIO13
-  i2s_bclk_pin: GPIO47  # SCK
-  i2s_din_pin: GPIO46  # SD
-  i2s_lrclk_pin: GPIO15  # WS
   pir_pin: GPIO11
   rgb_led_pin: GPIO38
   rgb_led_type: RGB
@@ -16,16 +15,14 @@ esp32:
   flash_size: 32MB
   framework:
     type: esp-idf
+    advanced:
+      # Required by ESPHome 2026.11+ for OTA on 32MB flash.
+      enable_idf_experimental_features: true
 
 i2c:
   sda: GPIO46
   scl: GPIO15
   frequency: 400kHz
-
-sensor:
-  - platform: internal_temperature
-    name: "CPU Temperature"
-    entity_category: diagnostic
 
 psram:
   mode: octal
