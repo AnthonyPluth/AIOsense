@@ -1,5 +1,6 @@
 # Validates every esphome/tests/*.yaml config and checks its Home Assistant
-# entities against esphome/tests/entities/<config>.txt (see tools/entities.py).
+# entities against esphome/tests/entities/<config>.txt (see tools/entities.py),
+# and compiles each config so lambdas and C++ are checked too.
 name: ESPHome config
 
 on:
@@ -71,3 +72,35 @@ jobs:
             echo "::error::Home Assistant entities of ${CONFIG} differ from ${snapshot} (diff above). If the change is intended, regenerate it: cd esphome/tests && python ../../tools/entities.py ${CONFIG}.yaml --write ${snapshot}"
           fi
           exit "$rc"
+
+  compile:
+    needs: discover
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        config: ${{ fromJson(needs.discover.outputs.configs) }}
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install ESPHome
+        run: pip install esphome
+      - name: Show ESPHome version
+        run: esphome version
+      - name: Cache PlatformIO and build files
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            esphome/tests/.esphome
+          key: compile-${{ runner.os }}-${{ matrix.config }}-${{ hashFiles('esphome/packages/**', format('esphome/tests/{0}.yaml', matrix.config)) }}
+          restore-keys: |
+            compile-${{ runner.os }}-${{ matrix.config }}-
+      - name: Compile ${{ matrix.config }}
+        working-directory: esphome/tests
+        env:
+          CONFIG: ${{ matrix.config }}
+        run: esphome compile "${CONFIG}.yaml"
