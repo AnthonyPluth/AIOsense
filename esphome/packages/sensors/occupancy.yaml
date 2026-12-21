@@ -8,7 +8,7 @@ substitutions:
 binary_sensor:
   - platform: template
     name: "Occupancy"
-    id: occupancy
+    id: room_occupancy
     device_class: occupancy
     lambda: |-
       const bool pir = id(motion_pir).state;
@@ -22,5 +22,5 @@ binary_sensor:
       }
       else {
         // only mmWave sees someone: keep the current state (holds on, never turns on)
-        return id(occupancy).state;
+        return id(room_occupancy).state;
       }

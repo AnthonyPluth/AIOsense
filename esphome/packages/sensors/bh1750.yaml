@@ -31,3 +31,6 @@ sensor:
     filters:
       - offset: ${illuminance_offset}
       - lambda: "return x + id(illuminance_offset_ui).state;"
+      - or:
+          - delta: 2.0
+          - heartbeat: 60s
