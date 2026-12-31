@@ -2,6 +2,12 @@
 # Per-gate (g0-g8) thresholds and energy sensors are intentionally not
 # exposed; see the link above if you need them.
 
+substitutions:
+  # How often the distance and energy sensors publish their latest value. Not
+  # `throttle`: the LD2410 only reports changes, so throttling could drop the last
+  # one and leave a stale value. The presence binary sensors are not filtered.
+  ld2410_publish_interval: 60s
+
 uart:
   tx_pin: "${uart_tx_pin}"
   rx_pin: "${uart_rx_pin}"
@@ -47,23 +53,23 @@ sensor:
     moving_distance:
       name: "mmWave Moving Distance"
       filters:
-        - throttle: 2s
+        - heartbeat: "${ld2410_publish_interval}"
     still_distance:
       name: "mmWave Still Distance"
       filters:
-        - throttle: 2s
+        - heartbeat: "${ld2410_publish_interval}"
     moving_energy:
       name: "mmWave Move Energy"
       filters:
-        - throttle: 2s
+        - heartbeat: "${ld2410_publish_interval}"
     still_energy:
       name: "mmWave Still Energy"
       filters:
-        - throttle: 2s
+        - heartbeat: "${ld2410_publish_interval}"
     detection_distance:
       name: "mmWave Detection Distance"
       filters:
-        - throttle: 2s
+        - heartbeat: "${ld2410_publish_interval}"
 
 switch:
   - platform: ld2410

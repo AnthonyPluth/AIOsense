@@ -6,6 +6,9 @@ substitutions:
   bme_address: "0x77"
   bme_model: bme680
   bme_sample_rate: LP  # LP (3s) or ULP (300s)
+  # Readings are averaged over this window before they are published, so Home
+  # Assistant doesn't store a row per sample. BSEC still samples at bme_sample_rate.
+  bme_publish_interval: 60s
   # Added to the measured temperature (same convention as bme280.yaml and
   # bme68x.yaml): "-6" lowers the reading by 6 °C.
   temperature_offset: "-6"
@@ -28,25 +31,35 @@ sensor:
     temperature:
       name: "Temperature"
       id: temperature
+      filters:
+        - throttle_average: "${bme_publish_interval}"
     pressure:
       name: "Pressure"
       filters:
         - offset: ${pressure_offset}
+        - throttle_average: "${bme_publish_interval}"
     humidity:
       name: "Humidity"
       id: humidity
       filters:
         - offset: ${humidity_offset}
+        - throttle_average: "${bme_publish_interval}"
     iaq:
       name: "IAQ"
       id: iaq
+      filters:
+        - throttle_average: "${bme_publish_interval}"
     iaq_accuracy:
       name: "IAQ Accuracy"
       entity_category: diagnostic
     co2_equivalent:
       name: "CO2 Equivalent"
+      filters:
+        - throttle_average: "${bme_publish_interval}"
     breath_voc_equivalent:
       name: "VOC Equivalent"
+      filters:
+        - throttle_average: "${bme_publish_interval}"
 
 text_sensor:
   - platform: bme68x_bsec2

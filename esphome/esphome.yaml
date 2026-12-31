@@ -5,6 +5,9 @@ substitutions:
   # bh1750_update_interval: 5s
 
   # bme_address: "0x77"  # for some modules you have to change it to 0x76
+  # bme_publish_interval: 60s  # bme68x_bsec2 only: averaging window for published values
+
+  # ld2410_publish_interval: 60s  # mmWave distance/energy sensors only, not presence
 
   # temperature_unit: "F"  # display only: F or C
   # time_format: "%I:%M %p"  # display only, "%H:%M" for 24h
